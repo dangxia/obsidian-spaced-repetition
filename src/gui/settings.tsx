@@ -169,20 +169,20 @@ export class SRSettingTab extends PluginSettingTab {
                 .addOptions(
                     deckOrderEnabled
                         ? {
-                              // eslint-disable-next-line camelcase
-                              PrevDeckComplete_Sequential: t(
-                                  "REVIEW_DECK_ORDER_PREV_DECK_COMPLETE_SEQUENTIAL",
-                              ),
-                              // eslint-disable-next-line camelcase
-                              PrevDeckComplete_Random: t(
-                                  "REVIEW_DECK_ORDER_PREV_DECK_COMPLETE_RANDOM",
-                              ),
-                          }
+                            // eslint-disable-next-line camelcase
+                            PrevDeckComplete_Sequential: t(
+                                "REVIEW_DECK_ORDER_PREV_DECK_COMPLETE_SEQUENTIAL",
+                            ),
+                            // eslint-disable-next-line camelcase
+                            PrevDeckComplete_Random: t(
+                                "REVIEW_DECK_ORDER_PREV_DECK_COMPLETE_RANDOM",
+                            ),
+                        }
                         : {
-                              EveryCardRandomDeckAndCard: t(
-                                  "REVIEW_DECK_ORDER_RANDOM_DECK_AND_CARD",
-                              ),
-                          },
+                            EveryCardRandomDeckAndCard: t(
+                                "REVIEW_DECK_ORDER_RANDOM_DECK_AND_CARD",
+                            ),
+                        },
                 )
                 .setValue(
                     deckOrderEnabled
@@ -669,6 +669,18 @@ export class SRSettingTab extends PluginSettingTab {
             );
 
         new Setting(containerEl)
+            .setName(t("SHOW_DELETE_BUTTON"))
+            .setDesc(t("SHOW_DELETE_BUTTON_DESC"))
+            .addToggle((toggle) =>
+                toggle
+                    .setValue(this.plugin.data.settings.showDeleteButton)
+                    .onChange(async (value) => {
+                        this.plugin.data.settings.showDeleteButton = value;
+                        await this.plugin.savePluginData();
+                    }),
+            );
+
+        new Setting(containerEl)
             .setName(t("CARD_MODAL_HEIGHT_PERCENT"))
             .setDesc(t("CARD_MODAL_SIZE_PERCENT_DESC"))
             .addSlider((slider) =>
@@ -1115,9 +1127,9 @@ export class SRSettingTab extends PluginSettingTab {
         scrollPosition: number;
         tabName: string;
     } = {
-        scrollPosition: 0,
-        tabName: "main-flashcards",
-    };
+            scrollPosition: 0,
+            tabName: "main-flashcards",
+        };
     private rememberLastPosition(containerElement: HTMLElement) {
         const lastPosition = this.lastPosition;
 
